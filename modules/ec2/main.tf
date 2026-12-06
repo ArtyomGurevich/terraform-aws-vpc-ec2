@@ -11,6 +11,10 @@
 #     (DescribeInstanceCreditSpecifications / ModifyInstanceAttribute).
 #     Uncomment it for real AWS deployments.
 # ============================================================
+terraform {
+  required_version = "~> 1.9"
+}
+
 
 resource "aws_iam_role" "ec2_role" {
   name = "${var.project_name}-${var.environment}-ec2-role"
