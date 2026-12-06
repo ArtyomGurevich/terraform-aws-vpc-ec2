@@ -80,6 +80,12 @@ terraform-aws-vpc-ec2/
 - LocalStack
 - terraform-local (tflocal)
 
+Install terraform-local:
+
+```bash
+pipx install terraform-local
+```
+
 LocalStack Account & Auth Token: LocalStack requires an authentication token to run.
 
     Create a free account at localstack.cloud.
@@ -87,11 +93,6 @@ LocalStack Account & Auth Token: LocalStack requires an authentication token to 
     Navigate to "Auth Tokens" in your dashboard and copy your token.
 
     
-Install terraform-local:
-
-```bash
-pipx install terraform-local
-```
 
 ---
 
