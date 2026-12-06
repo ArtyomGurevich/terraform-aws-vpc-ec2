@@ -49,7 +49,7 @@ jobs:
   integration-test:
     name: "Integration Test (LocalStack)"
     runs-on: ubuntu-latest
-    needs: terraform-quality # Solo corre si el análisis estático pasa
+    needs: terraform-quality
     defaults:
       run:
         working-directory: environments/dev
@@ -64,15 +64,19 @@ jobs:
           terraform_version: "~1.9"
 
       - name: Start LocalStack
-        uses: localstack/setup-localstack@v0.2.0
+        uses: localstack/setup-localstack@v0.3.2   # <-- Versión más reciente que corrige el bug
         with:
           image-tag: "latest"
           install-awslocal: "true"
+          # configuration: "DEBUG=1"  <-- ELIMINADO: era innecesario y conflictivo
         env:
           LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
 
       - name: Install tflocal
-        run: pipx install terraform-local
+        run: |
+          pipx install terraform-local
+          pipx ensurepath
+          echo "$HOME/.local/bin" >> $GITHUB_PATH   # <-- Añade el binario al PATH del job
 
       - name: Terraform Init (with LocalStack)
         run: tflocal init
@@ -89,4 +93,4 @@ jobs:
 
       - name: Terraform Destroy (cleanup LocalStack)
         run: tflocal destroy -auto-approve -input=false
-        if: always() # Asegura que se limpie incluso si falla la verificación
+        if: always()
