@@ -1,0 +1,23 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# LocalStack
+.localstack/
+localstack_providers_override.tf
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Secretos
+.env
