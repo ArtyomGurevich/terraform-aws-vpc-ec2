@@ -65,10 +65,11 @@ module "vpc" {
 module "ec2" {
   source = "../../modules/ec2"
 
-  project_name       = var.project_name
-  environment        = "dev"
-  instance_type      = var.instance_type
-  subnet_id          = module.vpc.public_subnet_ids[0]
-  security_group_ids = [aws_security_group.web.id]
-  common_tags        = var.common_tags
+  project_name               = var.project_name
+  environment                = "dev"
+  instance_type              = var.instance_type
+  subnet_id                  = module.vpc.public_subnet_ids[0]
+  security_group_ids         = [aws_security_group.web.id]
+  common_tags                = var.common_tags
+  enable_detailed_monitoring = var.enable_detailed_monitoring
 }

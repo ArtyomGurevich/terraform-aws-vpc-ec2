@@ -82,3 +82,8 @@ variable "common_tags" {
     error_message = "common_tags must include at least the 'Project' and 'ManagedBy' keys."
   }
 }
+variable "enable_detailed_monitoring" {
+  description = "Enable detailed monitoring for EC2. Set to false for LocalStack."
+  type        = bool
+  default     = true
+}
