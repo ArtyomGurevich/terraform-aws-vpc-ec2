@@ -91,6 +91,9 @@ pipx install terraform-local
 ### Start LocalStack
 
 ```bash
+# Export your token (replace with your actual token)
+export LOCALSTACK_AUTH_TOKEN="your_token_here"
+
 docker run -d \
   --name localstack \
   -p 4566:4566 \
