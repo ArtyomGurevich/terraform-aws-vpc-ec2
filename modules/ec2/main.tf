@@ -30,7 +30,7 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 
 
 resource "aws_instance" "web" {
-#checkov:skip=CKV_AWS_8: "Encrypted in real AWS; commented out for LocalStack"
+  #checkov:skip=CKV_AWS_8: "Encrypted in real AWS; commented out for LocalStack"
   ami                    = var.ami_id
   instance_type          = var.instance_type
   subnet_id              = var.subnet_id

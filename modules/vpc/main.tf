@@ -3,7 +3,7 @@ terraform {
 }
 
 resource "aws_vpc" "main" {
-#checkov:skip=CKV2_AWS_11: "Flow logs disabled for LocalStack cost/emulation."
+  #checkov:skip=CKV2_AWS_11: "Flow logs disabled for LocalStack cost/emulation."
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
   enable_dns_support   = true
