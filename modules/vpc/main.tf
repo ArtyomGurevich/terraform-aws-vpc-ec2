@@ -12,6 +12,16 @@ resource "aws_vpc" "main" {
   })
 }
 
+# modules/vpc/main.tf
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+
+  # Sin reglas de ingress ni egress = denegar todo
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-${var.environment}-default-sg"
+  })
+}
+
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
   tags = merge(var.common_tags, {
@@ -25,7 +35,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = cidrsubnet(var.vpc_cidr, 8, count.index)
   availability_zone       = var.availability_zones[count.index]
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = merge(var.common_tags, {
     Name = "${var.project_name}-${var.environment}-public-${count.index + 1}"

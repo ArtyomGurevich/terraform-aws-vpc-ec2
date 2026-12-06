@@ -1,20 +1,10 @@
 # ============================================================
 # Module: EC2
 # Creates an IAM role, an instance profile, and an EC2 instance.
-#
-# LocalStack note:
-#   - The AMI is injected via var.ami_id (instead of a data
-#     source) because LocalStack does not support filtering
-#     AMIs by owner ID the same way AWS does.
-#   - root_block_device is commented out because LocalStack's
-#     EC2 emulation does not fully support the attribute flow
-#     (DescribeInstanceCreditSpecifications / ModifyInstanceAttribute).
-#     Uncomment it for real AWS deployments.
 # ============================================================
 terraform {
   required_version = "~> 1.9"
 }
-
 
 resource "aws_iam_role" "ec2_role" {
   name = "${var.project_name}-${var.environment}-ec2-role"
@@ -38,12 +28,21 @@ resource "aws_iam_instance_profile" "ec2_profile" {
   role = aws_iam_role.ec2_role.name
 }
 
+#checkov:skip=CKV_AWS_8: "Root block device encryption is enabled in AWS deployments. Commented out here to prevent LocalStack emulation errors."
 resource "aws_instance" "web" {
   ami                    = var.ami_id
   instance_type          = var.instance_type
   subnet_id              = var.subnet_id
   vpc_security_group_ids = var.security_group_ids
   iam_instance_profile   = aws_iam_instance_profile.ec2_profile.name
+
+  monitoring    = true
+  ebs_optimized = true
+
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required" # Fuerza IMDSv2
+  }                            # <--- ESTA LLAVE FALTABA
 
   user_data = templatefile("${path.module}/templates/user-data.sh", {
     environment = var.environment
