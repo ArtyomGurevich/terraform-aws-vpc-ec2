@@ -81,6 +81,9 @@ jobs:
       - name: Terraform Init (with LocalStack)
         run: tflocal init
 
+      - name: Disable detailed monitoring for LocalStack
+        run: echo "enable_detailed_monitoring = false" > override.tfvars
+
       - name: Terraform Apply (against LocalStack)
         run: tflocal apply -auto-approve -input=false
 

@@ -33,3 +33,8 @@ variable "ami_id" {
   type        = string
   default     = "ami-0c55b159cbfafe1f0" # Amazon Linux 2 mock, widely supported by LocalStack
 }
+variable "enable_detailed_monitoring" {
+  description = "Enable detailed monitoring for the EC2 instance. Set to false for LocalStack."
+  type        = bool
+  default     = true
+}
