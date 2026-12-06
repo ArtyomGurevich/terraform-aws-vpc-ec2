@@ -63,26 +63,24 @@ jobs:
         with:
           terraform_version: "~1.9"
 
+      - name: Install LocalStack CLI (lstk)
+        run: npm install -g @localstack/lstk
+
       - name: Start LocalStack
-        uses: localstack/setup-localstack@v0.3.2   # <-- Versión más reciente que corrige el bug
-        with:
-          image-tag: "latest"
-          install-awslocal: "true"
-          # configuration: "DEBUG=1"  <-- ELIMINADO: era innecesario y conflictivo
+        run: lstk start
         env:
           LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
 
-      - name: Install tflocal
-        run: |
-          pipx install terraform-local
-          pipx ensurepath
-          echo "$HOME/.local/bin" >> $GITHUB_PATH   # <-- Añade el binario al PATH del job
+      - name: Install awslocal (for verification)
+        run: pipx install awscli-local
+        # pipx ya está en el runner; añadimos su bin al PATH por si acaso
+        # pero el comando awslocal se usará directamente
 
-      - name: Terraform Init (with LocalStack)
-        run: tflocal init
+      - name: Terraform Init (with lstk)
+        run: lstk terraform init
 
       - name: Terraform Apply (against LocalStack)
-        run: tflocal apply -auto-approve -input=false
+        run: lstk terraform apply -auto-approve -input=false
 
       - name: Verify EC2 instance exists
         run: |
@@ -92,5 +90,5 @@ jobs:
             --output text
 
       - name: Terraform Destroy (cleanup LocalStack)
-        run: tflocal destroy -auto-approve -input=false
+        run: lstk terraform destroy -auto-approve -input=false
         if: always()
