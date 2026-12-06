@@ -131,7 +131,7 @@ Query the LocalStack environment to verify that the EC2 instance was successfull
 awslocal ec2 describe-instances \
   --region us-east-1 \
   --filters Name=instance-state-name,Values=running \
-  --query 'Reservations[].Instances[].{ID:InstanceId,State:State.Name,Type:InstanceType}' \
+  --query "Reservations[].Instances[].{ID:InstanceId,State:State.Name,Type:InstanceType,Name:Tags[?Key=='Name'].Value|[0]}" \
   --output table
 ```
 
