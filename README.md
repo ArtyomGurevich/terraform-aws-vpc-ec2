@@ -75,15 +75,26 @@ terraform-aws-vpc-ec2/
 
 ### Prerequisites
 
-- Terraform >= 1.9
-- Docker
-- LocalStack
-- terraform-local (tflocal)
+- **Terraform >= 1.9** 
+  *(Note for Arch Linux users: install via `sudo pacman -S terraform`)*
+- **Docker** running on your system.
+- **AWS CLI** (Required for `awslocal` to work). 
+  *(Note for Arch Linux users: install via `sudo pacman -S aws-cli`)*
+- **terraform-local** (the `tflocal` wrapper):
+- **awscli-local** (the awslocal wrapper for easy LocalStack verification)
+
 
 Install terraform-local:
 
 ```bash
 pipx install terraform-local
+```
+
+
+Install awscli-local
+
+```bash
+pipx install awscli-local
 ```
 
 LocalStack Account & Auth Token: LocalStack requires an authentication token to run.
