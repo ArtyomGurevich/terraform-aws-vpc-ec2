@@ -2,8 +2,6 @@
 
 Terraform AWS VPC + EC2 Baseline
 
-https://img.shields.io/badge/Terraform-1.9+-7B42BC?logo=terraform&logoColor=white https://img.shields.io/badge/AWS-VPC%20%7C%20EC2%20%7C%20IAM-FF9900?logo=amazonaws&logoColor=white https://img.shields.io/badge/Tested%20with-LocalStack-4B32C3
-
 A production-oriented Terraform project that provisions AWS networking and compute resources using a modular Infrastructure-as-Code approach. The project is fully testable using LocalStack, enabling validation without requiring an AWS account.
 Features
 
