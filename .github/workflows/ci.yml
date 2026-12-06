@@ -85,7 +85,7 @@ jobs:
         run: echo "enable_detailed_monitoring = false" > override.tfvars
 
       - name: Terraform Apply (against LocalStack)
-        run: tflocal apply -auto-approve -input=false
+        run: tflocal apply -auto-approve -input=false -var-file=override.tfvars
 
       - name: Verify EC2 instance exists
         run: |
@@ -95,5 +95,5 @@ jobs:
             --output text
 
       - name: Terraform Destroy (cleanup LocalStack)
-        run: tflocal destroy -auto-approve -input=false
+        run: tflocal destroy -auto-approve -input=false -var-file=override.tfvars
         if: always()
