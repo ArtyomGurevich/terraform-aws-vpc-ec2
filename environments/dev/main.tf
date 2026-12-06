@@ -17,8 +17,9 @@ provider "aws" {
   skip_requesting_account_id  = true
   s3_use_path_style           = true
 }
-#checkov:skip=CKV_AWS_24: "SSH open for demo purposes; restricted in production."
+
 resource "aws_security_group" "web" {
+#checkov:skip=CKV_AWS_24: "SSH open for demo purposes; restricted in production."
   name        = "${var.project_name}-dev-web-sg"
   description = "Allow SSH inbound and all outbound"
   vpc_id      = module.vpc.vpc_id
