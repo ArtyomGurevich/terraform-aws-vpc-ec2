@@ -1,3 +1,5 @@
+![CI](https://github.com/ArtyomGurevich/terraform-aws-vpc-ec2/actions/workflows/ci.yml/badge.svg)
+
 Terraform AWS VPC + EC2 Baseline
 
 https://img.shields.io/badge/Terraform-1.9+-7B42BC?logo=terraform&logoColor=white https://img.shields.io/badge/AWS-VPC%20%7C%20EC2%20%7C%20IAM-FF9900?logo=amazonaws&logoColor=white https://img.shields.io/badge/Tested%20with-LocalStack-4B32C3

@@ -28,7 +28,7 @@ resource "aws_iam_instance_profile" "ec2_profile" {
   role = aws_iam_role.ec2_role.name
 }
 
-#checkov:skip=CKV_AWS_8: "Root block device encryption is enabled in AWS deployments. Commented out here to prevent LocalStack emulation errors."
+#checkov:skip=CKV_AWS_8: "Encrypted in real AWS; commented out for LocalStack"
 resource "aws_instance" "web" {
   ami                    = var.ami_id
   instance_type          = var.instance_type

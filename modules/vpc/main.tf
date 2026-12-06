@@ -1,7 +1,7 @@
 terraform {
   required_version = "~> 1.9"
 }
-
+#checkov:skip=CKV2_AWS_11: "Flow logs disabled for LocalStack cost/emulation."
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
