@@ -13,6 +13,7 @@ Features
     Linux hardening via user-data
     LocalStack integration
     GitHub Actions CI pipeline
+    Checkov security scanning
 
 Architecture
 
@@ -45,6 +46,7 @@ Technologies
     LocalStack
     GitHub Actions
     Docker
+    Checkov
 
 Quick Start
 Prerequisites
